@@ -1,4 +1,4 @@
-"""Tests de nn.py. Lancer avec : pytest"""
+"""Tests de nn.py."""
 from sys import path
 from os.path import dirname, abspath
 path.insert(0, dirname(dirname(abspath(__file__))))
@@ -7,7 +7,6 @@ from nn import Neuron, Layer, MLP
 
 
 def test_nombre_de_parametres():
-    # 3*4+4  +  4*4+4  +  4*1+1  = 41
     assert len(MLP(3, [4, 4, 1]).parameters()) == 41
 
 

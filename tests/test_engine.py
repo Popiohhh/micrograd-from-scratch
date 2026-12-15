@@ -1,4 +1,4 @@
-"""Compare les gradients de notre Value à ceux de PyTorch. Lancer avec : pytest"""
+"""Gradients de Value comparés à PyTorch."""
 from sys import path
 from os.path import dirname, abspath
 path.insert(0, dirname(dirname(abspath(__file__))))
@@ -31,7 +31,6 @@ def test_multiplication():
 
 
 def test_noeud_reutilise():
-    """Le bug du += : a sert deux fois, son gradient doit valoir 2."""
     a = Value(3.0)
     b = a + a
     b.backward()
@@ -55,7 +54,6 @@ def test_tanh():
 
 
 def test_neurone_video():
-    """Le neurone de la vidéo, comparé à PyTorch."""
     x1, x2 = Value(2.0), Value(0.0)
     w1, w2 = Value(-3.0), Value(1.0)
     b = Value(6.8813735870195432)
@@ -76,7 +74,6 @@ def test_neurone_video():
 
 
 def test_expression_complexe():
-    """Une expression qui utilise toutes les opérations, comparée à PyTorch."""
     a, b = Value(-4.0), Value(2.0)
     c = a + b
     d = a * b + b ** 3
