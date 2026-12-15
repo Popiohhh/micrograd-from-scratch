@@ -1,9 +1,10 @@
 """Compare les gradients de notre Value à ceux de PyTorch. Lancer avec : pytest"""
-import sys, os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sys import path
+from os.path import dirname, abspath
+path.insert(0, dirname(dirname(abspath(__file__))))
 
-import math
-import torch
+from math import tanh as math_tanh
+from torch import tensor, double, tanh as torch_tanh
 from engine import Value
 
 TOL = 1e-6
@@ -49,8 +50,8 @@ def test_tanh():
     a = Value(0.5)
     b = a.tanh()
     b.backward()
-    assert close(b.data, math.tanh(0.5))
-    assert close(a.grad, 1 - math.tanh(0.5) ** 2)
+    assert close(b.data, math_tanh(0.5))
+    assert close(a.grad, 1 - math_tanh(0.5) ** 2)
 
 
 def test_neurone_video():
@@ -61,12 +62,12 @@ def test_neurone_video():
     o = (x1 * w1 + x2 * w2 + b).tanh()
     o.backward()
 
-    tx1 = torch.tensor([2.0], dtype=torch.double, requires_grad=True)
-    tx2 = torch.tensor([0.0], dtype=torch.double, requires_grad=True)
-    tw1 = torch.tensor([-3.0], dtype=torch.double, requires_grad=True)
-    tw2 = torch.tensor([1.0], dtype=torch.double, requires_grad=True)
-    tb = torch.tensor([6.8813735870195432], dtype=torch.double, requires_grad=True)
-    to = torch.tanh(tx1 * tw1 + tx2 * tw2 + tb)
+    tx1 = tensor([2.0], dtype=double, requires_grad=True)
+    tx2 = tensor([0.0], dtype=double, requires_grad=True)
+    tw1 = tensor([-3.0], dtype=double, requires_grad=True)
+    tw2 = tensor([1.0], dtype=double, requires_grad=True)
+    tb = tensor([6.8813735870195432], dtype=double, requires_grad=True)
+    to = torch_tanh(tx1 * tw1 + tx2 * tw2 + tb)
     to.backward()
 
     assert close(o.data, to.item())
@@ -88,13 +89,13 @@ def test_expression_complexe():
     g = g + 10.0 / f
     g.backward()
 
-    ta = torch.tensor([-4.0], dtype=torch.double, requires_grad=True)
-    tb = torch.tensor([2.0], dtype=torch.double, requires_grad=True)
+    ta = tensor([-4.0], dtype=double, requires_grad=True)
+    tb = tensor([2.0], dtype=double, requires_grad=True)
     tc = ta + tb
     td = ta * tb + tb ** 3
     tc = tc + tc + 1
     tc = tc + 1 + tc + (-ta)
-    td = td + td * 2 + torch.tanh(tb + ta)
+    td = td + td * 2 + torch_tanh(tb + ta)
     te = tc - td
     tf = te ** 2
     tg = tf / 2.0

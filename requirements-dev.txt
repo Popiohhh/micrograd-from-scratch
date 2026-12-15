@@ -1,0 +1,4 @@
+# Pour lancer les tests : PyTorch sert uniquement de référence pour vérifier les gradients.
+-r requirements.txt
+pytest==9.2.0
+torch==2.15.0

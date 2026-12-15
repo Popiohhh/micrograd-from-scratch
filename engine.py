@@ -1,5 +1,5 @@
 """Moteur d'autograd scalaire : une Value = un nombre + son gradient + son historique."""
-import math
+from math import tanh
 
 
 class Value:
@@ -54,8 +54,8 @@ class Value:
         
 
     def tanh(self):
-        # TODO : out = tanh(self) avec math.tanh ; dérivée locale : 1 - out²
-        out = Value(math.tanh(self.data),(self,),'tanh')
+        # TODO : out = tanh(self) avec tanh (module math) ; dérivée locale : 1 - out²
+        out = Value(tanh(self.data),(self,),'tanh')
         
         def _backward() :
             self.grad += out.grad * (1-(out.data)**2)

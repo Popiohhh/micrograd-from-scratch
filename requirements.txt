@@ -1,6 +1,7 @@
-numpy
-matplotlib
-scikit-learn
-torch
-jupyter
-pytest
+# Pour lancer la démo (demo.ipynb). Le moteur (engine.py, nn.py)
+# n'utilise que la bibliothèque standard de Python.
+numpy==2.5.5
+matplotlib==3.11.2
+scikit-learn==1.10.0
+notebook==7.6.6
+ipykernel==7.4.0

@@ -20,7 +20,7 @@ Un moteur de **différentiation automatique (autograd)** et un petit **réseau d
 
 ## Résultats
 
-Réseau 2 → 8 → 8 → 1 (105 paramètres), 100 points de `make_moons`.
+Réseau 2 → 8 → 8 → 1 (105 paramètres), 100 points du jeu de données `make_moons` de scikit-learn.
 
 | Configuration | Époques | Perte finale (MSE) | Précision |
 | --- | --- | --- | --- |
@@ -38,10 +38,45 @@ Ce que montrent les expériences :
 ## Lancer le projet
 
 ```bash
-pip install -r requirements.txt
-python -m pytest -v        # 10 tests : gradients comparés à PyTorch
+pip install -r requirements-dev.txt   # démo + tests
+python -m pytest -v                   # 10 tests : gradients comparés à PyTorch
 jupyter notebook demo.ipynb
 ```
+
+## Sécurité et dépendances
+
+Dans certains secteurs (défense, aéronautique, systèmes critiques), chaque bibliothèque externe est un risque : une dépendance compromise ou une mise à jour malveillante peut exécuter du code sur la machine (attaque de la chaîne d'approvisionnement, *supply chain attack*). Le projet applique donc quatre règles.
+
+**1. Le moteur n'a aucune dépendance externe.**
+`engine.py` et `nn.py` n'utilisent que la bibliothèque standard de Python :
+
+| Fichier | Import | Utilisation |
+| --- | --- | --- |
+| `engine.py` | `from math import tanh` | activation tanh |
+| `nn.py` | `from random import uniform` | initialisation aléatoire des poids |
+
+C'est la partie qui serait portée sur une cible embarquée : elle ne dépend d'aucun code tiers.
+
+**2. Chaque dépendance externe a un rôle précis et limité.**
+
+| Bibliothèque | Utilisée dans | Rôle | Fonctions importées |
+| --- | --- | --- | --- |
+| NumPy | démo | grille de points pour tracer la frontière | `array`, `arange`, `meshgrid` |
+| Matplotlib | démo | graphiques | `figure`, `scatter`, `title`, `show`, `subplots`, `contourf`, `savefig` |
+| scikit-learn | démo | génération du jeu de données | `make_moons` |
+| Jupyter (notebook, ipykernel) | démo | exécution du notebook | — |
+| pytest | tests | lancement des tests | — |
+| PyTorch | tests uniquement | référence pour vérifier les gradients | `tensor`, `double`, `tanh` |
+
+**3. Les imports sont explicites.**
+Chaque fichier importe nommément les fonctions qu'il utilise (`from numpy import array, arange, meshgrid`) plutôt qu'un module entier (`import numpy as np`). On voit ainsi d'un coup d'œil, en tête de fichier, tout ce qui vient de l'extérieur, ce qui facilite la relecture et l'audit du code. Limite à connaître : Python charge quand même toute la bibliothèque à l'import ; c'est le nombre de dépendances, pas la forme de l'import, qui réduit la surface d'attaque.
+
+**4. Les versions sont figées et séparées par usage.**
+- `requirements.txt` (démo) et `requirements-dev.txt` (démo + tests) fixent chaque version exacte avec `==`. Une nouvelle version, éventuellement compromise, n'est jamais installée sans décision explicite, et les résultats restent reproductibles.
+- PyTorch, la dépendance la plus lourde, n'est installé que pour les tests : il n'est pas nécessaire pour utiliser le moteur ou la démo.
+- Le projet s'installe dans un environnement virtuel (`.venv`), isolé du reste du système.
+
+**Pistes non mises en place** : vérification des empreintes des paquets (`pip install --require-hashes`) et audit automatique des vulnérabilités connues (`pip-audit`).
 
 ## Structure
 

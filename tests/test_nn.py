@@ -1,6 +1,7 @@
 """Tests de nn.py. Lancer avec : pytest"""
-import sys, os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sys import path
+from os.path import dirname, abspath
+path.insert(0, dirname(dirname(abspath(__file__))))
 
 from nn import Neuron, Layer, MLP
 

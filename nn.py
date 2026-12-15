@@ -1,5 +1,5 @@
 """Réseau de neurones construit sur Value : Neuron, Layer, MLP."""
-import random
+from random import uniform
 from engine import Value
 
 
@@ -21,8 +21,8 @@ class Neuron(Module):
 
     def __init__(self, nin, nonlin=True):
         # nin poids et 1 biais, tirés au hasard entre -1 et 1 (casse la symétrie)
-        self.w = [Value(random.uniform(-1, 1)) for _ in range(nin)]
-        self.b = Value(random.uniform(-1, 1))
+        self.w = [Value(uniform(-1, 1)) for _ in range(nin)]
+        self.b = Value(uniform(-1, 1))
         self.nonlin = nonlin  # False pour un neurone de sortie purement linéaire
 
     def __call__(self, x):
