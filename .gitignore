@@ -1,0 +1,17 @@
+# Environnement virtuel (partagé, dans le dossier parent)
+.venv/
+
+# Fichiers générés par Python et Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Brouillons personnels (non publiés)
+brouillon/
+
+# Réglages locaux de VS Code
+.vscode/
+
+# Dossier créé automatiquement par un outil local
+.dist/
